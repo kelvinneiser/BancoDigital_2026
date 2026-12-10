@@ -27,9 +27,23 @@ El proyecto simula un caso real del sector bancario, desde la creación y depura
 BancoDigital_2026/
 │
 ├── scripts/
-│   └── 1_Create_files.ipynb
+│   ├── 1_Create_files.ipynb
+│   ├── 2_Create_base.ipynb
+│   ├── 3_Random_data_banco.ipynb
+│   ├── 4_ETL_bank.ipynb
+│   ├── 5_Integrated_NoSQL.ipynb
+│   └── 6_Visualization_report.ipynb
 │
+├── data/
+├── database/
+├── docs/
+├── evidence/
+├── jenkins/
 ├── myenv/
 ├── .gitignore
 └── README.md
 ```
+
+### Ejecucion de los notebooks
+
+Instala las dependencias con `pip install -r requirements.txt` y ejecuta los notebooks en orden del 1 al 6. El notebook 2 crea `data/base.csv` con las columnas `Num_Cta`, `Cli_Codigo`, `TipoCuenta`, `Sucursal`, `FechaApertura` y `Saldo`. El notebook 3 genera un millon de registros sinteticos en `data/bancos.csv`; el 4 valida y limpia los datos en `data/bancos_etl.csv`. El notebook 5 carga las cuentas en MongoDB y requiere una instancia activa; permite configurar `MONGODB_URI` y `MONGODB_DATABASE` como variables de entorno. El notebook 6 genera indicadores, tablas y graficos dentro de `evidence/`.
